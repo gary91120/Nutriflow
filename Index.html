@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriFlow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">NutriFlow</div>
+    <div class="row">
+      <button type="button" data-theme="sage">Sauge</button>
+      <button type="button" data-theme="navy">Nuit/Or</button>
+      <button type="button" id="modeBtn" aria-label="Mode nuit">☀/☾</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Accueil -->
+    <section id="tab-home" class="card">
+      <div class="row spread mb-12">
+        <div class="row">
+          <button type="button" id="prevDay">‹</button>
+          <input type="date" id="dateInput">
+          <button type="button" id="nextDay">›</button>
+        </div>
+        <button type="button" class="btn-p" id="openDictTop">Dicter un repas</button>
+      </div>
+
+      <div class="grid3">
+        <div><div class="muted">Consommé</div><div class="big" id="kpiIn">0</div></div>
+        <div><div class="muted">Sport</div><div class="big accent" id="kpiSport">0</div></div>
+        <div><div class="muted">Restant</div><div class="big" id="kpiLeft">0</div></div>
+      </div>
+
+      <div class="mt-16">
+        <div class="row spread"><span>Protéines</span><span id="mP">0 / 140 g</span></div>
+        <div class="bar"><i id="bP"></i></div>
+
+        <div class="row spread mt-10"><span>Glucides</span><span id="mG">0 / 190 g</span></div>
+        <div class="bar"><i id="bG" class="secondary"></i></div>
+
+        <div class="row spread mt-10"><span>Lipides</span><span id="mL">0 / 65 g</span></div>
+        <div class="bar"><i id="bL"></i></div>
+      </div>
+    </section>
+
+    <!-- Journal -->
+    <section id="tab-journal" class="card hidden">
+      <h3>Ajouter un aliment</h3>
+      <div class="grid2">
+        <input id="fName" placeholder="Aliment (ex. Poulet)">
+        <input id="fGrams" type="number" value="150" placeholder="Grammes">
+        <input id="fKcal" type="number" placeholder="kcal / 100g">
+        <input id="fP" type="number" placeholder="Protéines / 100g">
+        <input id="fG" type="number" placeholder="Glucides / 100g">
+        <input id="fL" type="number" placeholder="Lipides / 100g">
+      </div>
+      <button type="button" class="btn-p mt-10" id="addFoodBtn">Ajouter au jour</button>
+      <div id="foodList" class="mt-12"></div>
+
+      <h3 class="mt-18">Sport (kcal brûlées)</h3>
+      <div class="row">
+        <input id="sName" placeholder="Séance (ex. Course)">
+        <input id="sKcal" type="number" placeholder="kcal">
+        <button type="button" class="btn-s" id="addSportBtn">Ajouter</button>
+      </div>
+      <div id="sportList" class="mt-10"></div>
+    </section>
+
+    <!-- Recettes -->
+    <section id="tab-recipes" class="card hidden">
+      <h3>Recettes &amp; liens</h3>
+      <div class="grid2">
+        <input id="rSearch" placeholder="Rechercher recette ou ingrédient...">
+        <select id="rFilter">
+          <option value="all">Tout</option>
+          <option value="recipe">Recettes</option>
+          <option value="link">Liens web</option>
+        </select>
+      </div>
+      <div class="grid2 mt-10">
+        <input id="rTitle" placeholder="Titre">
+        <input id="rUrl" placeholder="Lien https://... (optionnel)">
+        <input id="rKcal" type="number" placeholder="kcal / portion">
+        <input id="rProt" type="number" placeholder="Protéines (g)">
+      </div>
+      <button type="button" class="btn-p mt-10" id="addRecipeBtn">Enregistrer</button>
+      <div id="recipeList" class="mt-12"></div>
+    </section>
+
+    <!-- Stats -->
+    <section id="tab-stats" class="card hidden">
+      <div class="row spread">
+        <h3>Macros (court / long terme)</h3>
+        <select id="macroSpan">
+          <option value="7">7 jours</option>
+          <option value="14">14 jours</option>
+          <option value="30">30 jours</option>
+          <option value="90">90 jours</option>
+        </select>
+      </div>
+      <div class="muted" id="macroAvg">-</div>
+      <canvas id="macroCanvas"></canvas>
+
+      <h3 class="mt-16">Poids &amp; mensurations</h3>
+      <canvas id="measureCanvas"></canvas>
+    </section>
+
+    <!-- Profil -->
+    <section id="tab-profile" class="card hidden">
+      <h3>Profil &amp; objectifs</h3>
+      <div class="grid2">
+        <input id="pWeight" type="number" step="0.1" placeholder="Poids (kg)">
+        <input id="pHeight" type="number" placeholder="Taille (cm)">
+        <input id="pWaist" type="number" step="0.1" placeholder="Tour de taille (cm)">
+        <input id="pHips" type="number" step="0.1" placeholder="Tour de hanches (cm)">
+        <input id="pKcal" type="number" placeholder="Objectif kcal">
+        <input id="pProt" type="number" placeholder="Objectif protéines (g)">
+      </div>
+      <button type="button" class="btn-p mt-10" id="saveProfileBtn">Enregistrer le profil &amp; mesure</button>
+
+      <div class="row mt-10">
+        <button type="button" id="exportBtn">Exporter JSON</button>
+        <button type="button" id="importBtn">Importer JSON</button>
+        <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+      </div>
+
+      <div class="muted mt-10" id="imcInfo"></div>
+    </section>
+
+    <!-- Dictée -->
+    <section id="dictBox" class="card dict-box hidden">
+      <h3>Dictée / saisie rapide</h3>
+      <div class="row">
+        <button type="button" class="btn-s" id="voiceBtn">🎙 Parler</button>
+        <input id="dictText" class="grow" placeholder="Ex: 150g poulet et 120g riz">
+        <button type="button" class="btn-p" id="applyDictBtn">Ajouter</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button type="button" id="nav-home" class="active" data-tab="home">Accueil</button>
+    <button type="button" id="nav-journal" data-tab="journal">Journal</button>
+    <button type="button" class="mic-btn" id="openDictBottom" title="Dicter">🎙</button>
+    <button type="button" id="nav-recipes" data-tab="recipes">Recettes</button>
+    <button type="button" id="nav-stats" data-tab="stats">Stats</button>
+  </nav>
+
+  <button type="button" class="profile-fab" data-tab="profile">Profil</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
