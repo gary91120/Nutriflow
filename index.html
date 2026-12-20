@@ -2,17 +2,26 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>NutriFlow</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <div class="brand">NutriFlow</div>
+  <header class="nf-header">
+    <div class="brand">
+      <svg class="ico brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3C7.5 3 4 6.6 4 11.2c0 5.4 5.2 9.2 7.5 10.6a1 1 0 0 0 1 0C14.8 20.4 20 16.6 20 11.2 20 6.6 16.5 3 12 3zm0 13.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" fill="currentColor"/>
+      </svg>
+      <span>NutriFlow</span>
+    </div>
     <div class="row">
-      <button type="button" data-theme="sage">Sauge</button>
-      <button type="button" data-theme="navy">Nuit/Or</button>
-      <button type="button" id="modeBtn" aria-label="Mode nuit">☀/☾</button>
+      <button type="button" class="chip" data-theme="sage">Sauge</button>
+      <button type="button" class="chip" data-theme="navy">Nuit/Or</button>
+      <button type="button" class="icon-btn" id="modeBtn" aria-label="Mode nuit">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm11.95-4.95a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zM8.17 15.83a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zm8.78 1.41-.71-.71a1 1 0 1 1 1.41-1.41l.71.71a1 1 0 1 1-1.41 1.41zM8.17 8.17l-.71-.71a1 1 0 1 1 1.41-1.41l.71.71a1 1 0 1 1-1.41 1.41zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z" fill="currentColor"/>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -21,17 +30,36 @@
     <section id="tab-home" class="card">
       <div class="row spread mb-12">
         <div class="row">
-          <button type="button" id="prevDay">‹</button>
+          <button type="button" class="icon-btn" id="prevDay" aria-label="Jour précédent">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
           <input type="date" id="dateInput">
-          <button type="button" id="nextDay">›</button>
+          <button type="button" class="icon-btn" id="nextDay" aria-label="Jour suivant">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </div>
-        <button type="button" class="btn-p" id="openDictTop">Dicter un repas</button>
+        <button type="button" class="btn-p row" id="openDictTop">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z" fill="currentColor"/></svg>
+          <span>Dicter</span>
+        </button>
       </div>
 
-      <div class="grid3">
-        <div><div class="muted">Consommé</div><div class="big" id="kpiIn">0</div></div>
-        <div><div class="muted">Sport</div><div class="big accent" id="kpiSport">0</div></div>
-        <div><div class="muted">Restant</div><div class="big" id="kpiLeft">0</div></div>
+      <div class="hero-ring">
+        <svg class="ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+          <circle class="ring-track" cx="70" cy="70" r="56" fill="none" stroke-width="12"/>
+          <circle id="calorieRing" class="ring-fill" cx="70" cy="70" r="56" fill="none" stroke-width="12" stroke-linecap="round" transform="rotate(-90 70 70)"/>
+        </svg>
+        <div class="ring-center">
+          <div class="muted">Restant</div>
+          <div class="big" id="kpiLeft">0</div>
+          <div class="muted tiny" id="kpiGoalLabel">Objectif 1950 kcal</div>
+        </div>
+      </div>
+
+      <div class="grid3 mt-12">
+        <div class="mini-kpi"><div class="muted">Consommé</div><div class="kpi-val" id="kpiIn">0</div></div>
+        <div class="mini-kpi"><div class="muted">Sport</div><div class="kpi-val accent" id="kpiSport">0</div></div>
+        <div class="mini-kpi"><div class="muted">IMC</div><div class="kpi-val" id="kpiImc">--</div></div>
       </div>
 
       <div class="mt-16">
@@ -62,7 +90,7 @@
 
       <h3 class="mt-18">Sport (kcal brûlées)</h3>
       <div class="row">
-        <input id="sName" placeholder="Séance (ex. Course)">
+        <input id="sName" class="grow" placeholder="Séance (ex. Course)">
         <input id="sKcal" type="number" placeholder="kcal">
         <button type="button" class="btn-s" id="addSportBtn">Ajouter</button>
       </div>
@@ -90,8 +118,36 @@
       <div id="recipeList" class="mt-12"></div>
     </section>
 
-    <!-- Stats -->
-    <section id="tab-stats" class="card hidden">
+    <!-- Dictée -->
+    <section id="dictBox" class="card dict-box hidden">
+      <div class="row spread mb-8">
+        <h3>Dictée / saisie rapide</h3>
+        <button type="button" class="icon-btn" id="closeDictBtn" aria-label="Fermer">×</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn-s row" id="voiceBtn">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z" fill="currentColor"/></svg>
+          <span>Parler</span>
+        </button>
+        <input id="dictText" class="grow" placeholder="Ex: 150g poulet et 120g riz">
+        <button type="button" class="btn-p" id="applyDictBtn">Ajouter</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tiroir Stats / Profil -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="drawer" class="drawer hidden" aria-label="Stats et Profil">
+    <div class="drawer-handle"></div>
+    <div class="row spread mb-12">
+      <div class="row">
+        <button type="button" class="chip active" id="drawerTabStats" data-drawer="stats">Stats</button>
+        <button type="button" class="chip" id="drawerTabProfile" data-drawer="profile">Profil</button>
+      </div>
+      <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Fermer le tiroir">×</button>
+    </div>
+
+    <div id="drawer-stats">
       <div class="row spread">
         <h3>Macros (court / long terme)</h3>
         <select id="macroSpan">
@@ -106,10 +162,9 @@
 
       <h3 class="mt-16">Poids &amp; mensurations</h3>
       <canvas id="measureCanvas"></canvas>
-    </section>
+    </div>
 
-    <!-- Profil -->
-    <section id="tab-profile" class="card hidden">
+    <div id="drawer-profile" class="hidden">
       <h3>Profil &amp; objectifs</h3>
       <div class="grid2">
         <input id="pWeight" type="number" step="0.1" placeholder="Poids (kg)">
@@ -121,35 +176,37 @@
       </div>
       <button type="button" class="btn-p mt-10" id="saveProfileBtn">Enregistrer le profil &amp; mesure</button>
 
-      <div class="row mt-10">
-        <button type="button" id="exportBtn">Exporter JSON</button>
-        <button type="button" id="importBtn">Importer JSON</button>
+      <div class="row mt-12">
+        <button type="button" class="grow" id="exportBtn">Exporter JSON</button>
+        <button type="button" class="grow" id="importBtn">Importer JSON</button>
         <input type="file" id="importFile" accept="application/json,.json" class="hidden">
       </div>
-
       <div class="muted mt-10" id="imcInfo"></div>
-    </section>
+    </div>
+  </aside>
 
-    <!-- Dictée -->
-    <section id="dictBox" class="card dict-box hidden">
-      <h3>Dictée / saisie rapide</h3>
-      <div class="row">
-        <button type="button" class="btn-s" id="voiceBtn">🎙 Parler</button>
-        <input id="dictText" class="grow" placeholder="Ex: 150g poulet et 120g riz">
-        <button type="button" class="btn-p" id="applyDictBtn">Ajouter</button>
-      </div>
-    </section>
-  </main>
-
+  <!-- Barre du bas -->
   <nav class="bottom">
-    <button type="button" id="nav-home" class="active" data-tab="home">Accueil</button>
-    <button type="button" id="nav-journal" data-tab="journal">Journal</button>
-    <button type="button" class="mic-btn" id="openDictBottom" title="Dicter">🎙</button>
-    <button type="button" id="nav-recipes" data-tab="recipes">Recettes</button>
-    <button type="button" id="nav-stats" data-tab="stats">Stats</button>
+    <button type="button" id="nav-home" class="active" data-tab="home">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3l9-8z" fill="currentColor"/></svg>
+      <span>Accueil</span>
+    </button>
+    <button type="button" id="nav-journal" data-tab="journal">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M6 3h10l4 4v14H6V3zm9 1.5V8h3.5L15 4.5zM9 12h6v1.5H9V12zm0 3.5h6V17H9v-1.5z" fill="currentColor"/></svg>
+      <span>Journal</span>
+    </button>
+    <button type="button" class="mic-btn" id="openDictBottom" title="Dicter" aria-label="Dicter">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z" fill="currentColor"/></svg>
+    </button>
+    <button type="button" id="nav-recipes" data-tab="recipes">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4v2h8V7H8zm0 4v2h8v-2H8z" fill="currentColor"/></svg>
+      <span>Recettes</span>
+    </button>
+    <button type="button" id="nav-drawer" data-open-drawer="stats">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 19h16v2H4v-2zm2-7h3v5H6v-5zm5-5h3v10h-3V7zm5 3h3v7h-3v-7z" fill="currentColor"/></svg>
+      <span>Stats/Profil</span>
+    </button>
   </nav>
-
-  <button type="button" class="profile-fab" data-tab="profile">Profil</button>
 
   <script src="app.js"></script>
 </body>
